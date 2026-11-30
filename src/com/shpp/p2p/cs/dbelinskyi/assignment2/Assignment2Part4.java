@@ -28,7 +28,7 @@ public class Assignment2Part4 extends WindowProgram {
     private static final Color THIRD_COLOR = new Color(65, 128, 126);
 
     //Визначає назву країни, якою буде підписаний прапор в формі (Flag of ...)
-    private static final String COUNTRY = "Nothing";
+    private static final String COUNTRY = "Nowhereland";
 
     /**
      * Задача 4 - Прапори
