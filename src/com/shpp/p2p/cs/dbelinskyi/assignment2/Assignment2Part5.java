@@ -15,7 +15,7 @@ public class Assignment2Part5 extends WindowProgram {
     /* The horizontal and vertical spacing between the boxes. */
     private static final double BOX_SPACING = 10;
 
-    public void run(){
+    public void run() {
         //Визначаємо довжину і висоту всієї матриці
         //Формула: кількість (колонок/рядків * розмір клітинки) + (кількість пропусків * довжину пропуску)
         double matrixWidth = (NUM_COLS * BOX_SIZE) + ((NUM_COLS - 1) * BOX_SPACING);
@@ -29,12 +29,12 @@ public class Assignment2Part5 extends WindowProgram {
      * Передумова: визначено початкові координати для матриці, її загальну довжину і ширину
      * Результат: Створено відцентровану матрицю, програму закінчено
      *
-     * @param coordinateX Початкова координата Х, тип double
-     * @param coordinateY Початкова координата Y, тип double
+     * @param coordinateX  Початкова координата Х, тип double
+     * @param coordinateY  Початкова координата Y, тип double
      * @param matrixHeight Висота всієї матриці, потрібна для скидання координати Y. Tип double
      */
-    private void drawCells(double coordinateX, double coordinateY, double matrixHeight){
-        for(int i = 0; i < NUM_COLS; i++){
+    private void drawCells(double coordinateX, double coordinateY, double matrixHeight) {
+        for (int i = 0; i < NUM_COLS; i++) {
             drawCellColumn(coordinateX, coordinateY);
             coordinateY = getStartCoordinateY(matrixHeight); // координату Y треба скинути до початкового значення
             coordinateX += BOX_SIZE + BOX_SPACING; // перехід до наступної колонни по осі Х
@@ -75,7 +75,7 @@ public class Assignment2Part5 extends WindowProgram {
      * @param coordinateX координата Х, з якої починається колонна
      * @param coordinateY координата Y, з якої починається колонна
      */
-    private void drawCellColumn(double coordinateX, double coordinateY){
+    private void drawCellColumn(double coordinateX, double coordinateY) {
         for (int j = 0; j < NUM_ROWS; j++) {
             createCell(coordinateX, coordinateY);
             coordinateY += BOX_SIZE + BOX_SPACING;
@@ -90,7 +90,7 @@ public class Assignment2Part5 extends WindowProgram {
      * @param coordinateX координата Х, з якої починається клітинка
      * @param coordinateY координата Y, з якої починається клітинка
      */
-    private void createCell(double coordinateX, double coordinateY){
+    private void createCell(double coordinateX, double coordinateY) {
         GRect cell = new GRect(coordinateX, coordinateY, BOX_SIZE, BOX_SIZE);
         cell.setFilled(true);
         add(cell);
