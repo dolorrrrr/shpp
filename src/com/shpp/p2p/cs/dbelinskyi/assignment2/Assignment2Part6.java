@@ -54,7 +54,7 @@ public class Assignment2Part6 extends WindowProgram{
      * Result: A double-type X coordinate value is returned
      */
     private double getCoordinateX (int segmentIndex){
-        return MARGIN + ((DIAMETER_OF_SEGMENT / 2) * segmentIndex);
+        return MARGIN + ((DIAMETER_OF_SEGMENT / 2.0) * segmentIndex);
     }
 
     /**

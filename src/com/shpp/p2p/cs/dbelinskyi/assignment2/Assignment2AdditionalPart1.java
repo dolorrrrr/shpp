@@ -66,7 +66,7 @@ public class Assignment2AdditionalPart1 extends WindowProgram {
      */
     private void drawEyes(GRect faceBackground){
         // The Y coordinate is the same for both eyes, so we set it right away
-        double coordinateY = faceBackground.getY() + (faceBackground.getHeight() / 4) - EYE_RADIUS;
+        double coordinateY = faceBackground.getY() + (faceBackground.getHeight() / 4.0) - EYE_RADIUS;
 
         for(int i = 1; i <= 2; i ++){
             GOval eye = new GOval(getEyeCoordinateX(i, faceBackground), coordinateY, EYE_RADIUS * 2, EYE_RADIUS * 2);
@@ -86,9 +86,9 @@ public class Assignment2AdditionalPart1 extends WindowProgram {
         // Defining the coordinates for the mouth; I'm aligning them specifically to the face (well, in case we want the face to be off-center in the window)
 
         // Along the X-axis, the center of the mouth is at the center of the face, so we add half the width of the face minus half the width of the mouth to the face's starting coordinate
-        double coordinateX = faceBackground.getX() + (faceBackground.getWidth() / 2) - (MOUTH_WIDTH / 2);
+        double coordinateX = faceBackground.getX() + (faceBackground.getWidth() / 2.0) - (MOUTH_WIDTH / 2.0);
         // Along the Y-axis, the center of the mouth is located at 1/4 of the way from the bottom of the face. That is, 3/4 of the way from the face's starting coordinate
-        double coordinateY = faceBackground.getY() + (faceBackground.getHeight() / 4 * 3) - (MOUTH_HEIGHT / 2);
+        double coordinateY = faceBackground.getY() + (faceBackground.getHeight() / 4.0 * 3.0) - (MOUTH_HEIGHT / 2.0);
 
         GRect mouth = new GRect(coordinateX, coordinateY, MOUTH_WIDTH, MOUTH_HEIGHT);
         mouth.setFilled(true);
@@ -107,11 +107,11 @@ public class Assignment2AdditionalPart1 extends WindowProgram {
         if(eyeNumber == 1){
             // The eyes are located one-fourth of the face's width from the edge of the face.
             // In other words, the first eye is 1/4 of the face's width from the face's starting coordinate
-            return faceBackground.getX() + faceBackground.getWidth() / 4 - EYE_RADIUS;
+            return faceBackground.getX() + faceBackground.getWidth() / 4.0 - EYE_RADIUS;
         }
         else {
             // This is the second eye, located 3/4 of the face's width from the face's starting coordinate
-            return faceBackground.getX() + faceBackground.getWidth() / 4 * 3 - EYE_RADIUS;
+            return faceBackground.getX() + faceBackground.getWidth() / 4.0 * 3.0 - EYE_RADIUS;
         }
     }
 }
