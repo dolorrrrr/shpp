@@ -5,15 +5,15 @@ import com.shpp.cs.a.console.TextProgram;
 public class Assignment2AdditionalPart2 extends TextProgram {
 
     /**
-     * Додаткова задача 2: Fizz Bazz Buzz
-     * Це гра, в якій люди по черзі перелічують числа (включно з нулем)
-     * Якщо число ділиться на 3 - треба сказати Fizz
-     * Якщо число ділиться на 5 - треба сказати Bazz
-     * Якщо число ділиться і на 3 і на 5 - треба сказати Buzz
-     * Програма повинна питати у користувача до якого числа всі мають рахувати
-     * Рішення:
-     * 1. Питаємо число у користувача
-     * 2. Перелічуємо всі числа
+     * Bonus Task 2: Fizz Bazz Buzz
+     * This is a game in which players take turns saying numbers (including zero).
+     * If a number is divisible by 3, say “Fizz.”
+     * If the number is divisible by 5, say “Bazz”
+     * If the number is divisible by both 3 and 5, say “Buzz”
+     * The program should ask the user up to what number everyone should count
+     * Solution:
+     * 1. Ask the user for a number
+     * 2. Count off all the numbers
      */
     public void run(){
         int lastNumber = readInt("Until what number will the game run: ");
@@ -24,16 +24,16 @@ public class Assignment2AdditionalPart2 extends TextProgram {
     }
 
     /**
-     * Виводить на екран правильну відповідь - число, або Fizz Bazz Buzz
+     * Displays the correct answer—a number, or “Fizz,” “Bazz,” or “Buzz”
      *
-     * @param currentNumber Поточне число, тип int
+     * @param currentNumber The current number, type int
      */
     private void sayAnswer(int currentNumber){
         boolean dividedIntoThree = currentNumber % 3 == 0;
         boolean dividedIntoFive = currentNumber % 5 == 0;
 
-        //В першу чергу треба перевірити ділення і на 3 і на 5
-        //Бо в інакшому випадку отримаємо неправильну відповідь
+        //First, we need to check if the number is divisible by both 3 and 5
+        //Otherwise, we'll get the wrong answer
         if (dividedIntoFive && dividedIntoThree){
             println("Buzz");
         } else if (dividedIntoThree) {
