@@ -35,10 +35,10 @@ public class Assignment2Part2 extends WindowProgram{
      * Result: Four circles with the desired diameter are created at the corners of the window.
      */
     private void createCircles(){
-        createFilledCircle(0, 0, DIAMETER, DIAMETER); // Верхнє ліве коло
-        createFilledCircle(getWidth() - DIAMETER, 0, DIAMETER, DIAMETER); // Верхнє праве коло
-        createFilledCircle(0, getHeight() - DIAMETER, DIAMETER, DIAMETER); // Нижнє ліве коло
-        createFilledCircle(getWidth() - DIAMETER, getHeight() - DIAMETER, DIAMETER, DIAMETER); // Нижнє праве коло
+        createFilledCircle(0, 0); // Верхнє ліве коло
+        createFilledCircle(getWidth() - DIAMETER, 0); // Верхнє праве коло
+        createFilledCircle(0, getHeight() - DIAMETER); // Нижнє ліве коло
+        createFilledCircle(getWidth() - DIAMETER, getHeight() - DIAMETER); // Нижнє праве коло
     }
 
     /**
@@ -60,11 +60,11 @@ public class Assignment2Part2 extends WindowProgram{
 
     /**
      * Creates a single filled black circle
-     * Prerequisite: The circle's x and y coordinates are provided as input, along with its height and width
+     * Prerequisite: The circle's x and y coordinates are provided as input,
      * Result: A single filled black circle is created according to the specified parameters
      */
-    private void createFilledCircle(double x, double y, double w, double h){
-        GOval circle  = new GOval(x , y, w, h);
+    private void createFilledCircle(double x, double y){
+        GOval circle  = new GOval(x , y, DIAMETER, DIAMETER);
         circle.setFilled(true);
         add(circle);
     }
