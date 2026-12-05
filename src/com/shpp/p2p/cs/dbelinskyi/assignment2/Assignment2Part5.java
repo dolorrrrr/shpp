@@ -16,8 +16,8 @@ public class Assignment2Part5 extends WindowProgram {
     private static final double BOX_SPACING = 10;
 
     public void run() {
-        //Визначаємо довжину і висоту всієї матриці
-        //Формула: кількість (колонок/рядків * розмір клітинки) + (кількість пропусків * довжину пропуску)
+        //Determine the width and height of the entire matrix
+        //Formula: number (columns/rows * cell size) + (number of spaces * space length)
         double matrixWidth = (NUM_COLS * BOX_SIZE) + ((NUM_COLS - 1) * BOX_SPACING);
         double matrixHeight = (NUM_ROWS * BOX_SIZE) + ((NUM_ROWS - 1) * BOX_SPACING);
 
@@ -25,55 +25,42 @@ public class Assignment2Part5 extends WindowProgram {
     }
 
     /**
-     * Створює матрицю з квадратів
-     * Передумова: визначено початкові координати для матриці, її загальну довжину і ширину
-     * Результат: Створено відцентровану матрицю, програму закінчено
-     *
-     * @param coordinateX  Початкова координата Х, тип double
-     * @param coordinateY  Початкова координата Y, тип double
-     * @param matrixHeight Висота всієї матриці, потрібна для скидання координати Y. Tип double
+     * Creates a matrix of squares
+     * Prerequisite: The starting coordinates for the matrix, its total length, and width have been specified
+     * Result: A centered matrix has been created; the program has finished
      */
     private void drawCells(double coordinateX, double coordinateY, double matrixHeight) {
         for (int i = 0; i < NUM_COLS; i++) {
             drawCellColumn(coordinateX, coordinateY);
-            coordinateY = getStartCoordinateY(matrixHeight); // координату Y треба скинути до початкового значення
-            coordinateX += BOX_SIZE + BOX_SPACING; // перехід до наступної колонни по осі Х
+            coordinateY = getStartCoordinateY(matrixHeight);  // The Y coordinate must be reset to its initial value
+            coordinateX += BOX_SIZE + BOX_SPACING; // Move to the next column along the X-axis
         }
     }
 
     /**
-     * Визначає початкову координату X для матриці
-     * Формула: половина ширини екрану мінус половина ширини матриці
-     * Передумова: на вхід подано ширину матриці типу double
-     * Результат: на виході значення початкової координати X типу double
-     *
-     * @param matrixWidth Ширина матриці
-     * @return Початкова координата Х типу double
+     * Determines the initial X coordinate for the matrix
+     * Formula: half the screen width minus half the matrix width
+     * Prerequisite: The input is the width of a matrix of type double
+     * Result: The output is the initial X coordinate of type double
      */
     private double getStartCoordinateX(double matrixWidth) {
         return (getWidth() / 2.0) - (matrixWidth / 2.0);
     }
 
     /**
-     * Визначає початкову координату X для матриці
-     * Формула: половина ширини екрану мінус половина ширини матриці
-     * Передумова: на вхід подано ширину матриці
-     * Результат: на виході значення початкової координати Х типу double
-     *
-     * @param matrixHeight Висота матриці
-     * @return Початкова координата Y типу double
+     * Determines the initial X coordinate for the matrix
+     * Formula: half the screen width minus half the matrix width
+     * Prerequisite: the matrix width is provided as input
+     * Result: Returns the initial X coordinate as a double
      */
     private double getStartCoordinateY(double matrixHeight) {
         return (getHeight() / 2.0) - (matrixHeight / 2.0);
     }
 
     /**
-     * Створює одну колонну квадратів матриці
-     * Передумова: на вхід подано координату Х та Y типу double, з яких має почати будуватись колонна
-     * Результат: Створено одну колонну, після чого координату Y треба скидати до початкового значення
-     *
-     * @param coordinateX координата Х, з якої починається колонна
-     * @param coordinateY координата Y, з якої починається колонна
+     * Creates a single column of squares in a matrix
+     * Prerequisite: The X and Y coordinates (of type double) from which the column should be constructed are provided as input
+     * Result: One column is created; afterward, the Y coordinate must be reset to its initial value
      */
     private void drawCellColumn(double coordinateX, double coordinateY) {
         for (int j = 0; j < NUM_ROWS; j++) {
@@ -83,12 +70,9 @@ public class Assignment2Part5 extends WindowProgram {
     }
 
     /**
-     * Створює один замальований квадрат матриці
-     * Передумова: на вхід подано координату X та Y типу double, за якими має бути розташований квадрат
-     * Результат: Створено замальований квадрат матриці
-     *
-     * @param coordinateX координата Х, з якої починається клітинка
-     * @param coordinateY координата Y, з якої починається клітинка
+     * Creates a single filled square in a matrix
+     * Prerequisite: The X and Y coordinates (of type double) at which the square should be located are provided as input
+     * Result: A filled square is created in the matrix
      */
     private void createCell(double coordinateX, double coordinateY) {
         GRect cell = new GRect(coordinateX, coordinateY, BOX_SIZE, BOX_SIZE);

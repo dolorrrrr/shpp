@@ -6,54 +6,70 @@ import java.awt.*;
 
 public class Assignment2Part6 extends WindowProgram{
 
-    // Ширина і довжина вікна
-    public static final int APPLICATION_WIDTH = 1000;
+    // Window width and height
+    public static final int APPLICATION_WIDTH = 1200;
     public static final int APPLICATION_HEIGHT = 300;
-    // Кількість сегментів (кілець) гусениці
-    private static final int NUMBER_OF_SEGMENTS = 10;
-    // Розмір сегменту (діаметер)
+    // Number of segments (rings) in the caterpillar
+    private static final int NUMBER_OF_SEGMENTS = 20;
+    // Segment size (diameter)
     private static final double DIAMETER_OF_SEGMENT = 100;
-    // Визначення кольору кордону сегменту і кольору самого сегменту
+    // Margin from the edges along both axes
+    private static final double MARGIN = 30;
+    // Defining the border color of a segment and the color of the segment itself
     private static final Color BOUNDS_OF_SEGMENT = new Color(13,142,100);
     private static final Color COLOR_OF_SEGMENT = new Color(0,100,0);
 
     /*
-    Короткі записки, бо я не встигну написати перед вимкненням світла
-
-    Метод ран треба переробити. Можна зробити так, щоб діаметр кола був, наприклад, дві треті від висоти вікна
-    Визначення координати У мені не подобається, по суті, якщо ми так робимо, то маємо лише два варіанти: або 0,
-    або одна третя від висоти вікна. Постійне додавання координати Х теж виглядає так собі
-     */
-
-    /*
-    Задача 6 - Гусениця
-    За допомогою GOval треба створити гусеницю
-    Овали мають накладатись один на одного в правильному порядку
-    Відцентровувати, чи наприклад, займати весь простір необов'язково
-    Колір сегменту має відрізнятись від його країв.
-    Також має бути реалізована можливість змінювати кількість сегментів (наприклад через константу)
+    Problem 6 - Caterpillar
+    Use GOval to create a caterpillar
+    The ovals must overlap each other in the correct order
+    It is not necessary to center them or, for example, have them fill the entire space
+    The color of each segment must be different from its edges.
+    It must also be possible to change the number of segments (for example, via a constant)
     */
     public void run(){
-        double coordinateX = 0;
-        double coordinateY;
         for(int i = 0; i < NUMBER_OF_SEGMENTS; i++) {
-            if(i % 2 == 0){
-                coordinateY = getHeight() - DIAMETER_OF_SEGMENT * 1.5;
-            } else {
-                coordinateY = getHeight() - DIAMETER_OF_SEGMENT;
-            }
-            drawSegment(coordinateX, coordinateY);
-            coordinateX += DIAMETER_OF_SEGMENT / 2;
+            drawSegment(getCoordinateX(i), getCoordinateY(i));
         }
-
-
     }
 
+    /**
+     * Draws a single segment at specific coordinates, with a specific size, and using specific colors
+     * Prerequisite: The function is called with X and Y coordinates of type double
+     * Result: The specified segment is drawn at the given coordinates
+     */
     private void drawSegment(double coordinateX, double coordinateY){
         GOval segment = new GOval(coordinateX, coordinateY, DIAMETER_OF_SEGMENT, DIAMETER_OF_SEGMENT);
+
         segment.setFilled(true);
         segment.setColor(BOUNDS_OF_SEGMENT);
         segment.setFillColor(COLOR_OF_SEGMENT);
+
         add(segment);
+    }
+
+    /**
+     * Calculates the current X coordinate. We multiply half the segment's diameter by the segment index and add the margin from the edge
+     * Prerequisite: An int-type segment index is provided as input
+     * Result: A double-type X coordinate value is returned
+     */
+    private double getCoordinateX (int segmentIndex){
+        return MARGIN + ((DIAMETER_OF_SEGMENT / 2) * segmentIndex);
+    }
+
+    /**
+     * Determines the current Y coordinate.
+     * If the segment index is even, then the Y coordinate is half the segment length plus the offset from the edge
+     * If it is odd, then the Y coordinate is simply the offset
+     * Prerequisite: an int-type segment index is provided as input
+     * Result: a double-type segment Y coordinate is provided as output
+     */
+    private double getCoordinateY (int segmentIndex){
+        if (segmentIndex % 2 == 0){
+            return MARGIN + (DIAMETER_OF_SEGMENT / 2.0);
+        }
+        else {
+            return MARGIN;
+        }
     }
 }

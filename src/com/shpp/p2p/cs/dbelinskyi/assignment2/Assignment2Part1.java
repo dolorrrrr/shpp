@@ -6,16 +6,16 @@ import static java.lang.Math.*;
 
 public class Assignment2Part1 extends TextProgram {
     /*
-    Маємо на вхід три числа - коефіцієнти квадратного рівняння
-    Квадратне рівняння має вигляд a * (x^2) + b*x + c = 0
-    Рішення:
-    1. Отримуємо три числа користувача
-    2. Знаходимо дискримінант, формула - b^2 - 4ac
-    3. Розгалужуємо на три випадки:
-    3.1 Дискримінант більше ніж 0 - два корені, формула -b +- sqrt(D) / 2a
-    3.2 Дискримінант дорівнює нулю - один корінь, формула -b / 2a
-    3.3 Дискримінант менше ніж нуль - коренів немає, формула sqrt(-1) / 0
-    4. Виводимо результат
+    We have three input numbers — the coefficients of a quadratic equation.
+    The quadratic equation is of the form a * (x^2) + b*x + c = 0.
+    Solution:
+    1. We receive three numbers from the user.
+    2. We find the discriminant using the formula b^2 - 4ac.
+    3. We consider three cases:
+    3.1 The discriminant is greater than 0—two roots; the formula is -b ± √(D) / 2a
+    3.2 If the discriminant is zero—one root; formula: -b / 2a
+    3.3 If the discriminant is less than zero—no roots; formula: sqrt(-1) / 0 (just kidding — there’s no formula)
+    4. Derive the result
      */
     public void run() {
         double userNumberA = readDouble("Input number a: ");
@@ -26,10 +26,9 @@ public class Assignment2Part1 extends TextProgram {
     }
 
     /**
-     * Знаходить дискримінант, вирішує рівняння, виводить результат
-     * Передумова: на вхід подається три числа типу double - коефіцієнти рівняння
-     * Результат: рішення квадратного рівняння виведено в консоль
-     *
+     * Calculates the discriminant, solves the equation, and prints the result
+     * Prerequisite: Three double-precision numbers are provided as input—the coefficients of the equation
+     * Result: The solution to the quadratic equation is printed to the console
      */
     private void printAnswer(double numA, double numB, double numC) {
         double discriminant = getDiscriminant(numA, numB, numC);
@@ -44,17 +43,17 @@ public class Assignment2Part1 extends TextProgram {
 
         } else if (discriminant < 0){
             println("There is no real roots");
-        } else { // Для випадку, якщо дискримінант NaN або infinity
+        } else { // In case the discriminant is NaN or infinity
             println("Incorrect numbers, please, try the others");
         }
 
     }
 
     /**
-     * Приймає три коефіцієнти квадратного рівняння і знаходить дискримінант.
-     * Формула дискримінанта: b^2-4ac
-     * Передумова: на вхід подається три числа типу double - коефіцієнти квадратного рівняння
-     * Результат: на вихід подає дискримінант типу double
+     * Takes three coefficients of a quadratic equation and calculates the discriminant.
+     * Discriminant formula: b^2 - 4ac
+     * Prerequisite: The function takes three double-precision numbers as input—the coefficients of the quadratic equation
+     * Result: The function returns the discriminant as a double-precision number
      */
     private double getDiscriminant(double numA, double numB, double numC) {
         double discriminant =  pow(numB, 2) - (4 * numA * numC);
