@@ -97,8 +97,8 @@ public class Assignment2Part3 extends WindowProgram {
      * Prerequisite: A plane has been created relative to which the shape is to be positioned. The coordinates of the shape and the plane itself are provided as input.
      * Result: One finger is created based on the specified arguments
      *
-     * @param x The finger’s x-coordinate relative to the created background plane; type double
-     * @param y The finger’s y-coordinate relative to the created background plane; type double
+     * @param x          The finger’s x-coordinate relative to the created background plane; type double
+     * @param y          The finger’s y-coordinate relative to the created background plane; type double
      * @param background Passes the coordinates of the plane relative to which the figures are to be positioned; type GRect
      */
     private void drawToe(double x, double y, GRect background) {

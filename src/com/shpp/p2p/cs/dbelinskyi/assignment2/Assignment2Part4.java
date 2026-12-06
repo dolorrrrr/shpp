@@ -36,8 +36,8 @@ public class Assignment2Part4 extends WindowProgram {
      * The flag's dimensions are controlled by constants
      * In addition, you need to create a caption indicating what the flag represents (Flag of ...)
      * First, we create the flag:
-     *  1. We create a centered `flagBackground`; this is necessary to center the entire flag
-     *  2. We create the colors themselves, which are tied specifically to the `flagBackground`.
+     * 1. We create a centered `flagBackground`; this is necessary to center the entire flag
+     * 2. We create the colors themselves, which are tied specifically to the `flagBackground`.
      * After that, we create the label; the only challenge here is positioning it correctly.
      * The label’s position depends on the window’s dimensions. So first, I simply create the text, and then
      * I set its position using the setLocation() method provided by GLabel.

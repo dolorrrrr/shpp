@@ -6,7 +6,7 @@ import com.shpp.cs.a.graphics.WindowProgram;
 
 import java.awt.*;
 
-public class Assignment2Part2 extends WindowProgram{
+public class Assignment2Part2 extends WindowProgram {
 
     // Constants for adjusting the window size
     public static final int APPLICATION_WIDTH = 800;
@@ -24,7 +24,7 @@ public class Assignment2Part2 extends WindowProgram{
      * 1. Create four black circles
      * 2. Create a square with its corners at the centers of the circles
      */
-    public void run(){
+    public void run() {
         createCircles();
         createWhiteRectangle();
     }
@@ -34,7 +34,7 @@ public class Assignment2Part2 extends WindowProgram{
      * Prerequisites: None; we only have a diameter constant and the window dimensions
      * Result: Four circles with the desired diameter are created at the corners of the window.
      */
-    private void createCircles(){
+    private void createCircles() {
         createFilledCircle(0, 0); // Верхнє ліве коло
         createFilledCircle(getWidth() - DIAMETER, 0); // Верхнє праве коло
         createFilledCircle(0, getHeight() - DIAMETER); // Нижнє ліве коло
@@ -46,7 +46,7 @@ public class Assignment2Part2 extends WindowProgram{
      * Prerequisite: Four circles have been created at the corners of the window
      * Result: A white rectangle is created that overlaps the existing circles
      */
-    private void createWhiteRectangle(){
+    private void createWhiteRectangle() {
         double radius = DIAMETER / 2.0; //The radius is half the diameter
 
         GRect whiteRectangle = new GRect(radius, radius, getWidth() - DIAMETER, getHeight() - DIAMETER);
@@ -63,8 +63,8 @@ public class Assignment2Part2 extends WindowProgram{
      * Prerequisite: The circle's x and y coordinates are provided as input,
      * Result: A single filled black circle is created according to the specified parameters
      */
-    private void createFilledCircle(double x, double y){
-        GOval circle  = new GOval(x , y, DIAMETER, DIAMETER);
+    private void createFilledCircle(double x, double y) {
+        GOval circle = new GOval(x, y, DIAMETER, DIAMETER);
         circle.setFilled(true);
         add(circle);
     }

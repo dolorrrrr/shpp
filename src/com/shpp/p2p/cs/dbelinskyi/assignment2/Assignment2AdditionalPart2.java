@@ -15,10 +15,10 @@ public class Assignment2AdditionalPart2 extends TextProgram {
      * 1. Ask the user for a number
      * 2. Count off all the numbers
      */
-    public void run(){
+    public void run() {
         int lastNumber = readInt("Until what number will the game run: ");
 
-        for(int i = 0; i < lastNumber; i++){
+        for (int i = 0; i < lastNumber; i++) {
             sayAnswer(i);
         }
     }
@@ -28,17 +28,17 @@ public class Assignment2AdditionalPart2 extends TextProgram {
      *
      * @param currentNumber The current number, type int
      */
-    private void sayAnswer(int currentNumber){
+    private void sayAnswer(int currentNumber) {
         boolean dividedIntoThree = currentNumber % 3 == 0;
         boolean dividedIntoFive = currentNumber % 5 == 0;
 
         //First, we need to check if the number is divisible by both 3 and 5
         //Otherwise, we'll get the wrong answer
-        if (dividedIntoFive && dividedIntoThree){
+        if (dividedIntoFive && dividedIntoThree) {
             println("Buzz");
         } else if (dividedIntoThree) {
             println("Fizz");
-        } else if (dividedIntoFive){
+        } else if (dividedIntoFive) {
             println("Bazz");
         } else {
             println(currentNumber);

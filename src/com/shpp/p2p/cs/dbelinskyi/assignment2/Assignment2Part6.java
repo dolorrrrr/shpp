@@ -2,9 +2,10 @@ package com.shpp.p2p.cs.dbelinskyi.assignment2;
 
 import com.shpp.cs.a.graphics.WindowProgram;
 import acm.graphics.GOval;
+
 import java.awt.*;
 
-public class Assignment2Part6 extends WindowProgram{
+public class Assignment2Part6 extends WindowProgram {
 
     // Window width and height
     public static final int APPLICATION_WIDTH = 1200;
@@ -16,8 +17,8 @@ public class Assignment2Part6 extends WindowProgram{
     // Margin from the edges along both axes
     private static final double MARGIN = 30;
     // Defining the border color of a segment and the color of the segment itself
-    private static final Color BOUNDS_OF_SEGMENT = new Color(13,142,100);
-    private static final Color COLOR_OF_SEGMENT = new Color(0,100,0);
+    private static final Color BOUNDS_OF_SEGMENT = new Color(13, 142, 100);
+    private static final Color COLOR_OF_SEGMENT = new Color(0, 100, 0);
 
     /*
     Problem 6 - Caterpillar
@@ -27,8 +28,8 @@ public class Assignment2Part6 extends WindowProgram{
     The color of each segment must be different from its edges.
     It must also be possible to change the number of segments (for example, via a constant)
     */
-    public void run(){
-        for(int i = 0; i < NUMBER_OF_SEGMENTS; i++) {
+    public void run() {
+        for (int i = 0; i < NUMBER_OF_SEGMENTS; i++) {
             drawSegment(getCoordinateX(i), getCoordinateY(i));
         }
     }
@@ -38,7 +39,7 @@ public class Assignment2Part6 extends WindowProgram{
      * Prerequisite: The function is called with X and Y coordinates of type double
      * Result: The specified segment is drawn at the given coordinates
      */
-    private void drawSegment(double coordinateX, double coordinateY){
+    private void drawSegment(double coordinateX, double coordinateY) {
         GOval segment = new GOval(coordinateX, coordinateY, DIAMETER_OF_SEGMENT, DIAMETER_OF_SEGMENT);
 
         segment.setFilled(true);
@@ -53,7 +54,7 @@ public class Assignment2Part6 extends WindowProgram{
      * Prerequisite: An int-type segment index is provided as input
      * Result: A double-type X coordinate value is returned
      */
-    private double getCoordinateX (int segmentIndex){
+    private double getCoordinateX(int segmentIndex) {
         return MARGIN + ((DIAMETER_OF_SEGMENT / 2.0) * segmentIndex);
     }
 
@@ -64,11 +65,10 @@ public class Assignment2Part6 extends WindowProgram{
      * Prerequisite: an int-type segment index is provided as input
      * Result: a double-type segment Y coordinate is provided as output
      */
-    private double getCoordinateY (int segmentIndex){
-        if (segmentIndex % 2 == 0){
+    private double getCoordinateY(int segmentIndex) {
+        if (segmentIndex % 2 == 0) {
             return MARGIN + (DIAMETER_OF_SEGMENT / 2.0);
-        }
-        else {
+        } else {
             return MARGIN;
         }
     }

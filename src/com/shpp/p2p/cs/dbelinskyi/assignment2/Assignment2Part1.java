@@ -41,7 +41,7 @@ public class Assignment2Part1 extends TextProgram {
             double root1 = (-numB) / (2 * numA);
             println("There is one root: " + (root1));
 
-        } else if (discriminant < 0){
+        } else if (discriminant < 0) {
             println("There is no real roots");
         } else { // In case the discriminant is NaN or infinity
             println("Incorrect numbers, please, try the others");
@@ -56,7 +56,7 @@ public class Assignment2Part1 extends TextProgram {
      * Result: The function returns the discriminant as a double-precision number
      */
     private double getDiscriminant(double numA, double numB, double numC) {
-        double discriminant =  pow(numB, 2) - (4 * numA * numC);
+        double discriminant = pow(numB, 2) - (4 * numA * numC);
         println("Discriminant = " + discriminant);
         return discriminant;
     }
