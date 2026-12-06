@@ -29,16 +29,16 @@ public class Assignment2AdditionalPart2 extends TextProgram {
      * @param currentNumber The current number, type int
      */
     private void sayAnswer(int currentNumber) {
-        boolean dividedIntoThree = currentNumber % 3 == 0;
-        boolean dividedIntoFive = currentNumber % 5 == 0;
+        boolean isDividedIntoThree = currentNumber % 3 == 0;
+        boolean isDividedIntoFive = currentNumber % 5 == 0;
 
         //First, we need to check if the number is divisible by both 3 and 5
         //Otherwise, we'll get the wrong answer
-        if (dividedIntoFive && dividedIntoThree) {
+        if (isDividedIntoFive && isDividedIntoThree) {
             println("Buzz");
-        } else if (dividedIntoThree) {
+        } else if (isDividedIntoThree) {
             println("Fizz");
-        } else if (dividedIntoFive) {
+        } else if (isDividedIntoFive) {
             println("Bazz");
         } else {
             println(currentNumber);
