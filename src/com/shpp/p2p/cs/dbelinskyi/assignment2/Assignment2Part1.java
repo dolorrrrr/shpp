@@ -72,7 +72,7 @@ public class Assignment2Part1 extends TextProgram {
      * @param equationParameters An array containing the parameters of a quadratic equation.
      *                           Index 0 - parameter A; index 1 - parameter B; index 2 - parameter C
      *                           Type double
-     * @return The value of the discriminant, type double
+     * @return                   The value of the discriminant, type double
      */
     private double getDiscriminant(double[] equationParameters) {
         double numA = equationParameters[0];
@@ -92,7 +92,7 @@ public class Assignment2Part1 extends TextProgram {
      *                           Index 0 - parameter A; index 1 - parameter B; index 2 - parameter C
      *                           Type double
      * @param discriminant       Value of the discriminant, type double
-     * @return The value of a specific root of a quadratic equation. Type double
+     * @return                   The value of a specific root of a quadratic equation. Type double
      */
     private double findTheRoot(int numberOfRoot, double[] equationParameters, double discriminant) {
         double numA = equationParameters[0];
