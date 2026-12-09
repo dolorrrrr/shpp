@@ -17,7 +17,7 @@ public class Assignment2Part6 extends WindowProgram {
     // Margin from the edges along both axes
     private static final double MARGIN = 100;
     // Defining the border color of a segment and the color of the segment itself
-    private static final Color BOUNDS_OF_SEGMENT = new Color(13, 142, 100);//todo naming Color?
+    private static final Color COLOR_OF_BOUNDS = new Color(13, 142, 100);//todo naming Color?(done)
     private static final Color COLOR_OF_SEGMENT = new Color(0, 100, 0);
 
     /*
@@ -43,7 +43,7 @@ public class Assignment2Part6 extends WindowProgram {
         GOval segment = new GOval(coordinateX, coordinateY, DIAMETER_OF_SEGMENT, DIAMETER_OF_SEGMENT);
 
         segment.setFilled(true);
-        segment.setColor(BOUNDS_OF_SEGMENT);
+        segment.setColor(COLOR_OF_BOUNDS);
         segment.setFillColor(COLOR_OF_SEGMENT);
 
         add(segment);

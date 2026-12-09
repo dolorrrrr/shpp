@@ -4,7 +4,7 @@ import acm.graphics.GOval;
 import acm.graphics.GRect;
 import com.shpp.cs.a.graphics.WindowProgram;
 
-import java.awt.*;//todo what is this?
+//todo what is this?(done)
 
 
 public class Assignment2Part3 extends WindowProgram {

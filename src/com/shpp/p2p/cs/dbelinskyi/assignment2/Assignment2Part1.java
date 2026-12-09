@@ -2,50 +2,63 @@ package com.shpp.p2p.cs.dbelinskyi.assignment2;
 
 import com.shpp.cs.a.console.TextProgram;
 
-import static java.lang.Math.*;
+import static java.lang.Math.pow;
+import static java.lang.Math.sqrt;
 
 public class Assignment2Part1 extends TextProgram {
     /*
-    We have three input numbers — the coefficients of a quadratic equation.//todo this is method description, not about "we"
+    There are three input numbers — the coefficients of a quadratic equation.//todo this is method description, not about "we" (done)
     The quadratic equation is of the form a * (x^2) + b*x + c = 0.
     Solution:
-    1. We receive three numbers from the user.
-    2. We find the discriminant using the formula b^2 - 4ac.//todo what is 4ac?
-    3. We consider three cases:
-    3.1 The discriminant is greater than 0—two roots; the formula is -b ± √(D)/ 2a //todo this is no valid formula
-    3.2 If the discriminant is zero—one root; formula: -b / 2a //todo what is 2a?
-    3.3 If the discriminant is less than zero—no roots; formula: sqrt(-1) / 0 (just kidding — there’s no formula)//todo why "/0"?
+    1. Receive three numbers from the user.
+    2. Find the discriminant using the formula (b * b) - (4 * a * c).//todo what is 4ac? (done)
+    3. Consider three cases:
+    3.1 The discriminant is greater than 0—two roots; the formula is (-b ± √(D)) / (2*a) //todo this is no valid formula (done)
+    3.2 If the discriminant is zero—one root; formula: -b / (2*a) //todo what is 2a? (done)
+    3.3 If the discriminant is less than zero — no roots//todo why "/0"?(done)
     4. Derive the result
      */
     public void run() {
-        double userNumberA = readDouble("Input number a: ");
-        double userNumberB = readDouble("Input number b: ");
-        double userNumberC = readDouble("Input number c: ");
+        double[] equationParameters = readParameters();
+        findAndPrintTheRoots(equationParameters);
 
-        printAnswer(userNumberA, userNumberB, userNumberC);
-
-        //todo why inout in run, but print in apart method?
+        //todo why inout in run, but print in apart method? (done)
     }
 
     /**
-     * Calculates the discriminant, solves the equation, and prints the result
-     * Prerequisite: Three double-precision numbers are provided as input—the coefficients of the equation
-     * Result: The solution to the quadratic equation is printed to the console
+     * Asks the user to enter three parameters for a quadratic equation
+     *
+     * @return array of three parameters of a quadratic equation; type double
      */
-    //todo what does the method printAnswer do? Naming, responsibility?
-    private void printAnswer(double numA, double numB, double numC) {
-        double discriminant = getDiscriminant(numA, numB, numC);
+    public double[] readParameters() {
+        double[] equationParameters = new double[3];
+
+        equationParameters[0] = readDouble("Input number a: ");
+        while (equationParameters[0] == 0) { //If the parameter A = 0, then it is not a quadratic equation
+            println("Number A cannot be 0 in quadratic equation. Try another one;");
+            equationParameters[0] = readDouble("Input number a: ");
+        }
+        equationParameters[1] = readDouble("Input number b: ");
+        equationParameters[2] = readDouble("Input number c: ");
+
+        return equationParameters;
+    }
+
+    /**
+     * Finds and prints the roots of the equation in console
+     *
+     * @param equationParameters array of three parameters of a quadratic equation; type double
+     */
+    private void findAndPrintTheRoots(double[] equationParameters) { //todo what does the method printAnswer do? Naming, responsibility? (done)
+        double discriminant = getDiscriminant(equationParameters);
 
         if (discriminant > 0) {
-            double root1 = ((-numB) + sqrt(discriminant)) / (2 * numA);
-            double root2 = ((-numB) - sqrt(discriminant)) / (2 * numA);
-            println("There are two roots: " + root1 + " and " + root2);
+            println("There are two roots: " + findTheRoot(1, equationParameters, discriminant) + " and " + findTheRoot(2, equationParameters, discriminant));
         } else if (discriminant == 0) {
-            double root1 = (-numB) / (2 * numA);
-            println("There is one root: " + (root1));
+            println("There is one root: " + findTheRoot(1, equationParameters, discriminant));
 
         } else if (discriminant < 0) {
-            println("There is no real roots");//todo "...are roots..."
+            println("There are no real roots");                             //todo "...are roots..." (done)
         } else { // In case the discriminant is NaN or infinity
             println("Incorrect numbers, please, try the others");
         }
@@ -53,17 +66,46 @@ public class Assignment2Part1 extends TextProgram {
     }
 
     /**
-     * Takes three coefficients of a quadratic equation and calculates the discriminant.
-     * Discriminant formula: b^2 - 4ac
-     * Prerequisite: The function takes three double-precision numbers as input—the coefficients of the quadratic equation
-     * Result: The function returns the discriminant as a double-precision number
+     * Calculates the discriminant.
+     * Discriminant formula: (b * b) - (4 * a * c)
+     *
+     * @param equationParameters An array containing the parameters of a quadratic equation.
+     *                           Index 0 - parameter A; index 1 - parameter B; index 2 - parameter C
+     *                           Type double
+     * @return The value of the discriminant, type double
      */
-    private double getDiscriminant(double numA, double numB, double numC) {
-        double discriminant = pow(numB, 2) - (4 * numA * numC);
-        println("Discriminant = " + discriminant);//todo method responsibility?  necessary?
-        return discriminant;
+    private double getDiscriminant(double[] equationParameters) {
+        double numA = equationParameters[0];
+        double numB = equationParameters[1];
+        double numC = equationParameters[2];
+
+        return pow(numB, 2.0) - (4.0 * numA * numC);
+    }
+
+    /**
+     * Finds one specific root of a quadratic equation
+     * If it is the first root, the formula is (-B + √(D)) / (2 * A)
+     * If it is the second root, the formula is (-B - √(D)) / (2 * A)
+     *
+     * @param numberOfRoot       The root number that determines which formula to apply. It can only have two values: 1 and 2. Type int
+     * @param equationParameters An array containing the parameters of a quadratic equation.
+     *                           Index 0 - parameter A; index 1 - parameter B; index 2 - parameter C
+     *                           Type double
+     * @param discriminant       Value of the discriminant, type double
+     * @return The value of a specific root of a quadratic equation. Type double
+     */
+    private double findTheRoot(int numberOfRoot, double[] equationParameters, double discriminant) {
+        double numA = equationParameters[0];
+        double numB = equationParameters[1];
+
+        if (numberOfRoot == 1) {
+            return (-numB + sqrt(discriminant)) / (2 * numA);
+        } else {
+            return (-numB - sqrt(discriminant)) / (2 * numA);
+        }
     }
 }
+
 /*
 0 0 0
 0 0 1

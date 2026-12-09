@@ -5,7 +5,9 @@ import com.shpp.cs.a.graphics.WindowProgram;
 
 public class Assignment2Part5 extends WindowProgram {
 
-    //todo Screen size?
+    //todo Screen size?(done)
+    public static final int APPLICATION_WIDTH = 600;
+    public static final int APPLICATION_HEIGHT = 600;
 
     /* The number of rows and columns in the grid, respectively. */
     private static final int NUM_ROWS = 8;

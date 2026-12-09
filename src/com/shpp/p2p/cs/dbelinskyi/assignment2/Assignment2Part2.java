@@ -12,8 +12,10 @@ public class Assignment2Part2 extends WindowProgram {
     public static final int APPLICATION_WIDTH = 800;
     public static final int APPLICATION_HEIGHT = 800;
 
-    // Constant for adjusting the ball size//todo relevant values?
-    public static final int DIAMETER = 400;//Why diameter?
+    //todo relevant values?(done)
+
+    // Variable for determining the size of circles
+    double diameter = getSmallerSide() / 3; //Diameter is 1/3 of smaller side
 
     /**
      * Problem 2 - Illusory Contours.
@@ -35,10 +37,19 @@ public class Assignment2Part2 extends WindowProgram {
      * Result: Four circles with the desired diameter are created at the corners of the window.
      */
     private void createCircles() {
-        createFilledCircle(0, 0); // Верхнє ліве коло
-        createFilledCircle(getWidth() - DIAMETER, 0); // Верхнє праве коло//todo data types?
-        createFilledCircle(0, getHeight() - DIAMETER); // Нижнє ліве коло
-        createFilledCircle(getWidth() - DIAMETER, getHeight() - DIAMETER); // Нижнє праве коло
+        createFilledCircle(0.0, 0.0); // Верхнє ліве коло
+        createFilledCircle((double) getWidth() - diameter, 0.0); // Верхнє праве коло//todo data types?(done)
+        createFilledCircle(0.0, (double) getHeight() - diameter); // Нижнє ліве коло
+        createFilledCircle((double) getWidth() - diameter, (double) getHeight() - diameter); // Нижнє праве коло
+    }
+
+    /**
+     * Determines the smaller side of the window
+     *
+     * @return Size of the smaller side of the window
+     */
+    private double getSmallerSide() {
+        return Math.min(getWidth(), getHeight());
     }
 
     /**
@@ -47,9 +58,9 @@ public class Assignment2Part2 extends WindowProgram {
      * Result: A white rectangle is created that overlaps the existing circles
      */
     private void createWhiteRectangle() {
-        double radius = DIAMETER / 2.0; //The radius is half the diameter//todo magic number
+        double radius = diameter / 2.0; //The radius is half the diameter//todo magic number(disagree)
 
-        GRect whiteRectangle = new GRect(radius, radius, getWidth() - DIAMETER, getHeight() - DIAMETER);
+        GRect whiteRectangle = new GRect(radius, radius, (double) getWidth() - diameter, (double) getHeight() - diameter);
 
         whiteRectangle.setColor(Color.WHITE); // So that the edges are white, too
         whiteRectangle.setFillColor(Color.WHITE);
@@ -64,7 +75,7 @@ public class Assignment2Part2 extends WindowProgram {
      * Result: A single filled black circle is created according to the specified parameters
      */
     private void createFilledCircle(double x, double y) {
-        GOval circle = new GOval(x, y, DIAMETER, DIAMETER);
+        GOval circle = new GOval(x, y, diameter, diameter);
         circle.setFilled(true);
         add(circle);
     }

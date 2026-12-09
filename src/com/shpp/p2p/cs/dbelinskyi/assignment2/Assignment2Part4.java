@@ -114,15 +114,12 @@ public class Assignment2Part4 extends WindowProgram {
         switch (numberOfPart) {
             case (0):
                 flagPart.setColor(FIRST_COLOR);
-                flagPart.setFillColor(FIRST_COLOR);
                 break;
             case (1):
                 flagPart.setColor(SECOND_COLOR);
-                flagPart.setFillColor(SECOND_COLOR);
                 break;
             case (2):
                 flagPart.setColor(THIRD_COLOR);
-                flagPart.setFillColor(THIRD_COLOR);
                 break;
         }
     }
