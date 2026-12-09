@@ -12,17 +12,7 @@ public class Assignment2Part2 extends WindowProgram {
     public static final int APPLICATION_WIDTH = 800;
     public static final int APPLICATION_HEIGHT = 800;
 
-    //todo relevant values?(done)
-
-    // Variable for determining the size of circles
-    double diameter = getSmallerSide() / 3; //Diameter is 1/3 of smaller side
-
     /**
-     * Problem 2 - Illusory Contours.
-     * Create a white rectangle that overlaps four circles located at the corners of the window.
-     * You should use constants to easily adjust the size of the circles, or calculate their size based on
-     * the size of the window.
-     * Solution:
      * 1. Create four black circles
      * 2. Create a square with its corners at the centers of the circles
      */
@@ -37,10 +27,19 @@ public class Assignment2Part2 extends WindowProgram {
      * Result: Four circles with the desired diameter are created at the corners of the window.
      */
     private void createCircles() {
-        createFilledCircle(0.0, 0.0); // Верхнє ліве коло
-        createFilledCircle((double) getWidth() - diameter, 0.0); // Верхнє праве коло//todo data types?(done)
-        createFilledCircle(0.0, (double) getHeight() - diameter); // Нижнє ліве коло
-        createFilledCircle((double) getWidth() - diameter, (double) getHeight() - diameter); // Нижнє праве коло
+        createFilledCircle(0.0, 0.0); // Top left circle
+        createFilledCircle((double) getWidth() - getDiameter(), 0.0); // Top right circle
+        createFilledCircle(0.0, (double) getHeight() - getDiameter()); // Bottom left circle
+        createFilledCircle((double) getWidth() - getDiameter(), (double) getHeight() - getDiameter()); // Bottom right circle
+    }
+
+    /**
+     * Determines the diameter of the circles. The diameter is 1/3 of the shorter side.
+     *
+     * @return diameter of the circles. Type double
+     */
+    public double getDiameter() {
+        return getSmallerSide() / 3.0;
     }
 
     /**
@@ -58,9 +57,12 @@ public class Assignment2Part2 extends WindowProgram {
      * Result: A white rectangle is created that overlaps the existing circles
      */
     private void createWhiteRectangle() {
-        double radius = diameter / 2.0; //The radius is half the diameter//todo magic number(disagree)
+        // The x- and y-coordinates of a square are the same and are the radius of the circle
+        // (since the corners of the square lie at the centers of the circles).
+        // The radius is half the diameter (diameter / 2)
+        double coordinateXandY = getDiameter() / 2.0;
 
-        GRect whiteRectangle = new GRect(radius, radius, (double) getWidth() - diameter, (double) getHeight() - diameter);
+        GRect whiteRectangle = new GRect(coordinateXandY, coordinateXandY, (double) getWidth() - getDiameter(), (double) getHeight() - getDiameter());
 
         whiteRectangle.setColor(Color.WHITE); // So that the edges are white, too
         whiteRectangle.setFillColor(Color.WHITE);
@@ -75,7 +77,7 @@ public class Assignment2Part2 extends WindowProgram {
      * Result: A single filled black circle is created according to the specified parameters
      */
     private void createFilledCircle(double x, double y) {
-        GOval circle = new GOval(x, y, diameter, diameter);
+        GOval circle = new GOval(x, y, getDiameter(), getDiameter());
         circle.setFilled(true);
         add(circle);
     }

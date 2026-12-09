@@ -5,7 +5,6 @@ import com.shpp.cs.a.graphics.WindowProgram;
 
 public class Assignment2Part5 extends WindowProgram {
 
-    //todo Screen size?(done)
     public static final int APPLICATION_WIDTH = 600;
     public static final int APPLICATION_HEIGHT = 600;
 

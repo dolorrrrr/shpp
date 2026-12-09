@@ -4,9 +4,6 @@ import acm.graphics.GOval;
 import acm.graphics.GRect;
 import com.shpp.cs.a.graphics.WindowProgram;
 
-//todo what is this?(done)
-
-
 public class Assignment2Part3 extends WindowProgram {
     /* Constants controlling the relative positions of the
      * three toes to the upper-left corner of the pawprint.

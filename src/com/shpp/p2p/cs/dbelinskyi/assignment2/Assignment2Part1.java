@@ -6,23 +6,10 @@ import static java.lang.Math.pow;
 import static java.lang.Math.sqrt;
 
 public class Assignment2Part1 extends TextProgram {
-    /*
-    There are three input numbers — the coefficients of a quadratic equation.//todo this is method description, not about "we" (done)
-    The quadratic equation is of the form a * (x^2) + b*x + c = 0.
-    Solution:
-    1. Receive three numbers from the user.
-    2. Find the discriminant using the formula (b * b) - (4 * a * c).//todo what is 4ac? (done)
-    3. Consider three cases:
-    3.1 The discriminant is greater than 0—two roots; the formula is (-b ± √(D)) / (2*a) //todo this is no valid formula (done)
-    3.2 If the discriminant is zero—one root; formula: -b / (2*a) //todo what is 2a? (done)
-    3.3 If the discriminant is less than zero — no roots//todo why "/0"?(done)
-    4. Derive the result
-     */
-    public void run() {
-        double[] equationParameters = readParameters();
-        findAndPrintTheRoots(equationParameters);
 
-        //todo why inout in run, but print in apart method? (done)
+    public void run() {
+        double[] equationParameters = readParameters(); //An array containing the equation parameters. Required for passing to another method
+        findAndPrintTheRoots(equationParameters);
     }
 
     /**
@@ -49,16 +36,17 @@ public class Assignment2Part1 extends TextProgram {
      *
      * @param equationParameters array of three parameters of a quadratic equation; type double
      */
-    private void findAndPrintTheRoots(double[] equationParameters) { //todo what does the method printAnswer do? Naming, responsibility? (done)
+    private void findAndPrintTheRoots(double[] equationParameters) {
         double discriminant = getDiscriminant(equationParameters);
 
         if (discriminant > 0) {
-            println("There are two roots: " + findTheRoot(1, equationParameters, discriminant) + " and " + findTheRoot(2, equationParameters, discriminant));
+            println("There are two roots: " + findTheRoot(1, equationParameters, discriminant) +
+                    " and " + findTheRoot(2, equationParameters, discriminant));
         } else if (discriminant == 0) {
             println("There is one root: " + findTheRoot(1, equationParameters, discriminant));
 
         } else if (discriminant < 0) {
-            println("There are no real roots");                             //todo "...are roots..." (done)
+            println("There are no real roots");
         } else { // In case the discriminant is NaN or infinity
             println("Incorrect numbers, please, try the others");
         }
@@ -105,19 +93,4 @@ public class Assignment2Part1 extends TextProgram {
         }
     }
 }
-
-/*
-0 0 0
-0 0 1
-0 1 0
-1 0 0
-1 1 0
-1 0 1
-0 1 1
-
-1 2 1
-
-
-
-*/
 
