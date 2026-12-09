@@ -12,8 +12,8 @@ public class Assignment2Part2 extends WindowProgram {
     public static final int APPLICATION_WIDTH = 800;
     public static final int APPLICATION_HEIGHT = 800;
 
-    // Constant for adjusting the ball size
-    public static final int DIAMETER = 300;
+    // Constant for adjusting the ball size//todo relevant values?
+    public static final int DIAMETER = 400;//Why diameter?
 
     /**
      * Problem 2 - Illusory Contours.
@@ -36,7 +36,7 @@ public class Assignment2Part2 extends WindowProgram {
      */
     private void createCircles() {
         createFilledCircle(0, 0); // Верхнє ліве коло
-        createFilledCircle(getWidth() - DIAMETER, 0); // Верхнє праве коло
+        createFilledCircle(getWidth() - DIAMETER, 0); // Верхнє праве коло//todo data types?
         createFilledCircle(0, getHeight() - DIAMETER); // Нижнє ліве коло
         createFilledCircle(getWidth() - DIAMETER, getHeight() - DIAMETER); // Нижнє праве коло
     }
@@ -47,7 +47,7 @@ public class Assignment2Part2 extends WindowProgram {
      * Result: A white rectangle is created that overlaps the existing circles
      */
     private void createWhiteRectangle() {
-        double radius = DIAMETER / 2.0; //The radius is half the diameter
+        double radius = DIAMETER / 2.0; //The radius is half the diameter//todo magic number
 
         GRect whiteRectangle = new GRect(radius, radius, getWidth() - DIAMETER, getHeight() - DIAMETER);
 

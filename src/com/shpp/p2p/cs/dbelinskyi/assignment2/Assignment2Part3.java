@@ -4,7 +4,7 @@ import acm.graphics.GOval;
 import acm.graphics.GRect;
 import com.shpp.cs.a.graphics.WindowProgram;
 
-import java.awt.*;
+import java.awt.*;//todo what is this?
 
 
 public class Assignment2Part3 extends WindowProgram {
@@ -40,8 +40,8 @@ public class Assignment2Part3 extends WindowProgram {
      * not directly use these constants in your program; instead, use getWidth() and
      * getHeight(), which return the *exact* width and height of the window.
      */
-    public static final int APPLICATION_WIDTH = 270;
-    public static final int APPLICATION_HEIGHT = 220;
+    public static final int APPLICATION_WIDTH = 300;
+    public static final int APPLICATION_HEIGHT = 300;
 
     public void run() {
         drawPaw(20, 20);

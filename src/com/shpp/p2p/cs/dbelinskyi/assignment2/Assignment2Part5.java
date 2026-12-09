@@ -5,15 +5,17 @@ import com.shpp.cs.a.graphics.WindowProgram;
 
 public class Assignment2Part5 extends WindowProgram {
 
+    //todo Screen size?
+
     /* The number of rows and columns in the grid, respectively. */
-    private static final int NUM_ROWS = 5;
-    private static final int NUM_COLS = 6;
+    private static final int NUM_ROWS = 8;
+    private static final int NUM_COLS = 7;
 
     /* The width and height of each box. */
     private static final double BOX_SIZE = 40;
 
     /* The horizontal and vertical spacing between the boxes. */
-    private static final double BOX_SPACING = 10;
+    private static final double BOX_SPACING = 20;
 
     public void run() {
         //Determine the width and height of the entire matrix

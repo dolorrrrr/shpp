@@ -11,13 +11,13 @@ public class Assignment2Part6 extends WindowProgram {
     public static final int APPLICATION_WIDTH = 1200;
     public static final int APPLICATION_HEIGHT = 300;
     // Number of segments (rings) in the caterpillar
-    private static final int NUMBER_OF_SEGMENTS = 20;
+    private static final int NUMBER_OF_SEGMENTS = 10;
     // Segment size (diameter)
-    private static final double DIAMETER_OF_SEGMENT = 100;
+    private static final double DIAMETER_OF_SEGMENT = 70;
     // Margin from the edges along both axes
-    private static final double MARGIN = 30;
+    private static final double MARGIN = 100;
     // Defining the border color of a segment and the color of the segment itself
-    private static final Color BOUNDS_OF_SEGMENT = new Color(13, 142, 100);
+    private static final Color BOUNDS_OF_SEGMENT = new Color(13, 142, 100);//todo naming Color?
     private static final Color COLOR_OF_SEGMENT = new Color(0, 100, 0);
 
     /*

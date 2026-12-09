@@ -9,18 +9,18 @@ import java.awt.*;
 public class Assignment2Part4 extends WindowProgram {
 
     //Set the width and height of the window
-    public static final int APPLICATION_WIDTH = 600;
+    public static final int APPLICATION_WIDTH = 800;
     public static final int APPLICATION_HEIGHT = 600;
 
     //Set the width and height of the flag
-    private static final double FLAG_WIDTH = 500;
-    private static final double FLAG_HEIGHT = 350;
+    private static final double FLAG_WIDTH = 600;
+    private static final double FLAG_HEIGHT = 400;
 
     //Determines the number of colors
     private static final double NUMBER_OF_COLORS = 3;
 
     //Sets the font and size of the text
-    private static final String FONT = "Roboto-35";
+    private static final String FONT = "Roboto-20";
 
     //Color constants to be used in the flag
     private static final Color FIRST_COLOR = new Color(0, 255, 247);
