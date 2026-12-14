@@ -1,14 +1,24 @@
 package com.shpp.p2p.cs.dbelinskyi.assignment3;
 
-import com.shpp.cs.a.console.TextProgram;
-import com.shpp.cs.a.graphics.WindowProgram;
+// Java Program to extract the list of Fonts
+import java.awt.*;
 
+// Driver class to check available Fonts in AWT
+class GFG {
+    // Main Function
+    public static void main(String[] args)
+    {
+        System.out.println("To Know the available font family names");
+        GraphicsEnvironment ge = GraphicsEnvironment.getLocalGraphicsEnvironment();
 
-public class MyTextProgram extends TextProgram {
-    public void run(){
+        System.out.println("Getting the font family names");
 
-        println(Math.sqrt(-0 - 0));
+        // Array of all the fonts available in AWT
+        String fonts[] = ge.getAvailableFontFamilyNames();
 
-        println(Math.sqrt(-1));
+        // Getting the font family names
+        for (String i : fonts) {
+            System.out.println(i + " ");
+        }
     }
 }
