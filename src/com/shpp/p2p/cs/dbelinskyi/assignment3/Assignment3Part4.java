@@ -23,10 +23,10 @@ public class Assignment3Part4 extends WindowProgram {
 
     public void run() {
         setBackground(COLOR_OF_BACKGROUND);
-        createPyramide();
+        createPyramid();
     }
 
-    private void createPyramide(){
+    private void createPyramid(){
         double coordY = getHeight() - BRICK_HEIGHT;
         double coordX = getCenteredCoordX(BRICKS_IN_BASE);
 
