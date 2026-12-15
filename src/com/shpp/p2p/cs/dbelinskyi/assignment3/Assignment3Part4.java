@@ -64,7 +64,7 @@ public class Assignment3Part4 extends WindowProgram {
      * @return Координата Х для відцентрованого ряду. Тип double
      */
     private double getCenteredCoordX (int amountOfBricks) {
-        return (getWidth() / 2.0) - (amountOfBricks * BRICK_WIDTH / 2.0); //todo приведення типів
+        return ((double)getWidth() / 2.0) - ((double)amountOfBricks * BRICK_WIDTH / 2.0);
     }
 
     /**
