@@ -9,7 +9,7 @@ public class Assignment3Part4 extends WindowProgram {
 
     // ПРИБЛИЗНІ розміри вікна - ширина та висота
     public static final int APPLICATION_WIDTH = 1100;
-    public static final int APPLICATION_HEIGHT = 1000;
+    public static final int APPLICATION_HEIGHT = 600;
 
     // Розміри цеглин - ширина та висота
     private static final double BRICK_WIDTH = 100;
@@ -64,7 +64,7 @@ public class Assignment3Part4 extends WindowProgram {
      * @return Координата Х для відцентрованого ряду. Тип double
      */
     private double getCenteredCoordX (int amountOfBricks) {
-        return (getWidth() / 2.0) - (amountOfBricks * BRICK_WIDTH / 2.0); //todo приведення типів
+        return ((double)getWidth() / 2.0) - ((double)amountOfBricks * BRICK_WIDTH / 2.0);
     }
 
     /**
